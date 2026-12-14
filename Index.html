@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pet Care Tips Hub</title>
+<style>
+:root{--bg:#fdeaf2;--card:#fffafc;--ink:#4a1230;--soft:#fdeff6;--accent:#d9709d;--accent-ink:#fff;--head:#f6d3e2;--sub:#7a3a58;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#240f1a;--card:#2f1622;--ink:#fdeaf2;--soft:#3b1c2c;--head:#5e2a43;--sub:#e3b3c9;--accent:#f184b2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#240f1a;--card:#2f1622;--ink:#fdeaf2;--soft:#3b1c2c;--head:#5e2a43;--sub:#e3b3c9;--accent:#f184b2;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;display:flex;justify-content:center;padding:20px 14px;transition:background .3s}
+.app{position:relative;width:100%;max-width:760px;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 10px 40px rgba(40,60,120,.14);align-self:flex-start}
+.bar{background:var(--head);padding:18px 22px;display:flex;align-items:center;justify-content:center;position:relative;min-height:28px}
+.bar h2{color:var(--ink);margin:0;font-size:clamp(22px,5vw,32px);font-weight:900;letter-spacing:.02em}
+.dots{position:absolute;left:20px;display:flex;gap:7px}
+.dots i{width:12px;height:12px;border-radius:50%}
+main{padding:26px 22px 28px}
+h1{text-align:center;font-size:clamp(28px,7vw,44px);margin:6px 0 24px;font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.card{background:var(--soft);border-radius:24px;padding:22px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ico{font-size:58px;line-height:1;width:104px;height:104px;display:grid;place-items:center;background:var(--card);border-radius:50%}
+.card h3{margin:0;font-size:20px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;color:var(--accent-ink);background:var(--accent);padding:12px 26px;border-radius:999px;text-decoration:none;font-size:16px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--accent)}
+.welcome{text-align:center;margin:26px 0 4px;color:var(--sub);font-size:18px}
+.tips{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tips li{background:var(--soft);border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900}
+.tips b{display:block;font-size:18px;margin-bottom:3px}
+.tips span{color:var(--sub);line-height:1.5}
+.sub{font-size:22px;margin:0 0 16px}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
+.tools input{flex:1;min-width:180px}
+.prog{font-weight:800;color:var(--sub);white-space:nowrap}
+button.n{border:0;cursor:pointer;font:inherit;font-weight:900;font-size:16px}
+.tips li.hidden{display:none}
+.tips li.done{opacity:.7}
+.tips li.done b{text-decoration:line-through}
+.empty{text-align:center;color:var(--sub)}
+.theme{position:absolute;top:10px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:var(--card);font-size:18px;line-height:1}
+.fav{flex:none;margin-left:auto;border:0;background:transparent;cursor:pointer;font-size:26px;line-height:1;color:var(--accent);padding:4px}
+.tips li>div:not(.n){flex:1}
+.daily{margin-top:22px;background:var(--soft);border-radius:20px;padding:16px 18px;display:grid;gap:4px}
+.daily span{color:var(--sub);line-height:1.5}
+.hero{font-size:56px;text-align:center;margin:0 0 10px;letter-spacing:.1em;line-height:1.2}
+.home-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.pets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:2px solid var(--accent);background:transparent;color:var(--ink);font:inherit;font-weight:800;border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff}
+.foods{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.foods li{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:12px 14px;border-left:5px solid transparent}
+.foods li.ok{border-left-color:#4aa564}.foods li.warn{border-left-color:#e0a020}.foods li.bad{border-left-color:#d64545}
+.foods li b{display:block}
+.foods li em{font-style:normal;font-weight:800;color:var(--accent);margin-left:6px}
+.foods li div span{color:var(--sub);line-height:1.4}
+.st{font-size:22px}
+.opts{display:grid;gap:10px;margin:0 0 14px}
+.opt{font:inherit;font-weight:700;text-align:left;color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#4aa564;background:color-mix(in srgb,#4aa564 22%,var(--soft))}
+.opt.wrong{border-color:#d64545;background:color-mix(in srgb,#d64545 20%,var(--soft))}
+.fb{min-height:24px;line-height:1.5}
+.score{font-size:56px;font-weight:900;text-align:center;color:var(--accent)}
+.sec{margin:0 0 18px}.sec h4{margin:0 0 8px;font-size:18px}
+.sec ul,.sec ol,.alert ul{margin:0;padding-left:22px;line-height:1.7;color:var(--sub)}
+.alert{background:color-mix(in srgb,#d64545 14%,var(--soft));border-radius:18px;padding:16px 18px;margin:0 0 18px}
+.alert h4{margin:0 0 8px;font-size:18px}
+.acct{text-align:right;margin:0 0 8px;color:var(--sub)}
+.acct a{color:var(--accent);font-weight:800;margin-left:8px}
+.rems{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.rems li{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px}
+.rems li.off{opacity:.6}
+.rems li div{flex:1}
+.rt{font-weight:900;font-size:17px;min-width:84px}
+.rems li .btn{padding:8px 16px;font-size:14px}
+.phbtn{flex:none;width:56px;height:56px;border-radius:50%;border:2px dashed var(--accent);background:var(--card);font-size:26px;cursor:pointer;display:grid;place-items:center;padding:0;overflow:hidden}
+.ava{width:100%;height:100%;object-fit:cover;display:block}
+.ava.sm{width:28px;height:28px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:4px}
+.rems li span:not(.st):not(.rt){display:block;color:var(--sub);line-height:1.4}
+.toast{cursor:pointer}
+.pw{position:relative;display:block}
+.pw input{width:100%;box-sizing:border-box;padding-right:52px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:20px;line-height:1;padding:8px;cursor:pointer}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:800}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:16px;padding:12px 14px}
+textarea{min-height:140px;resize:vertical}
+.note{text-align:center;color:var(--sub);margin:4px 0 0}
+.row{display:flex;justify-content:center;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--accent);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <button id="theme" class="theme" type="button" aria-label="Toggle dark mode">🌙</button>
+  <div class="bar" id="bar"></div>
+  <main id="view"></main>
+</div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+var dogSvg='<svg viewBox="0 0 100 100" fill="none" stroke="#4a1230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M38 40c-8-2-14 6-10 14 3 5 8 4 10 1"/><path d="M38 28c4-8 16-10 24-4 5 4 9 3 12 5 3 3-1 9-8 10-4 1-8 0-10 3v32"/><path d="M26 82c-8-2-12-12-6-22M26 82h22M34 82V70M44 82V70" /><path d="M32 62c4 6 14 8 22 0" fill="#f9d3e4"/><circle cx="52" cy="38" r="1.5" fill="#4a1230"/></svg>';
+var catSvg='<svg viewBox="0 0 100 100" fill="none" stroke="#4a1230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 56V26l16 12h16l16-12v30c0 16-12 26-24 26S26 72 26 56z"/><path d="M30 32l7 6-7 3z" fill="#f7bcd6" stroke="none"/><circle cx="41" cy="54" r="2.5" fill="#4a1230"/><circle cx="59" cy="54" r="2.5" fill="#4a1230"/><path d="M45 62q5 5 10 0M12 56l16 3M12 68l15-5M88 56l-16 3M88 68l-15-5"/></svg>';
+var mailSvg='<svg viewBox="0 0 100 100" fill="none" stroke="#4a1230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="20" width="26" height="30" rx="4" fill="#fff"/><path d="M44 30h14"/><path d="M18 42l32 22 32-22v38a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="#f9d3e4"/><path d="M72 62c6-8 18 0 8 10l-8 8-8-8c-10-10 2-18 8-10z" fill="#ec6fa3"/></svg>';
+
+var pages={
+ home:{cls:'',title:'HOME PAGE'},
+ dog:{cls:'dog',title:'DOG CARE TIPS',head:'Dog Care Tips Content',tips:[
+  ['Safe dog food','Give high-quality dog food and clean water daily.'],
+  ['Forbidden foods','Chocolate, grapes, onions, and garlic are dangerous for dogs.'],
+  ['Grooming','Bathe regularly, brush fur, and trim nails carefully.'],
+  ['Health and exercise','Walk daily, play often, and see a vet if your dog is sick.'],
+  ['Vaccines and parasites','Keep vaccines up to date and use flea, tick, and worm prevention.'],
+  ['Training and socializing','Teach basic commands with treats and praise, and let your dog meet new people and pets early.'],
+  ['Dental care','Brush your dog\u2019s teeth a few times a week and offer safe chews.'],
+  ['Safety and ID','Use a collar with an ID tag, consider a microchip, and never leave your dog in a hot car.'],
+  ['Vet checkups','Visit the vet at least once a year, and more often for puppies and senior dogs.'],
+  ['Comfy bed and rest','Give your dog a clean, quiet bed and plenty of sleep each day.']]},
+ cat:{cls:'cat',title:'CAT CARE TIPS',head:'Cat Care Tips Content',tips:[
+  ['Safe cat food','Feed cat food and provide fresh water every day.'],
+  ['Forbidden foods','Do not give onions, garlic, chocolate, or milk to cats.'],
+  ['Grooming','Brush fur regularly and keep the litter box clean.'],
+  ['Health and play','Cats need sleep, toys, and vet checkups.'],
+  ['Scratching post','Give your cat a sturdy scratching post to protect your furniture and keep claws healthy.'],
+  ['Litter box setup','Provide one litter box per cat plus one extra, and scoop it daily.'],
+  ['Safe home','Keep lilies, string, and small objects out of reach. Some plants are toxic to cats.'],
+  ['Vaccines and spay/neuter','Keep vaccines current and ask your vet about spaying or neutering.'],
+  ['Quiet hiding spot','Provide a cozy bed or box where your cat can rest and feel safe.'],
+  ['Healthy weight','Measure meals and avoid overfeeding to keep your cat at a healthy weight.']]},
+ bird:{cls:'',title:'BIRD CARE TIPS',head:'Bird Care Tips Content',tips:[
+  ['Safe bird food','Feed quality pellets or a seed mix with fresh fruits and vegetables, and change the water daily.'],
+  ['Forbidden foods','Avocado, chocolate, caffeine, onions, garlic, and alcohol are toxic to birds.'],
+  ['Clean cage','Clean the cage, perches, and food dishes regularly.'],
+  ['Cage and perches','Give a roomy cage with perches of different sizes and textures.'],
+  ['Out-of-cage time','Let your bird fly and play outside the cage in a safe room every day.'],
+  ['Toys','Offer safe toys and things to chew to keep your bird busy and happy.'],
+  ['Sleep','Birds need 10 to 12 hours of dark, quiet sleep each night.'],
+  ['Fumes and smoke','Keep birds away from smoke, sprays, and fumes from nonstick cookware, which can be deadly.'],
+  ['Vet checkups','See a bird vet yearly, and watch for fluffed feathers, extra sleeping, or not eating.'],
+  ['Social time','Talk, sing, and spend time with your bird every day, because many birds get lonely.']]},
+ rabbit:{cls:'',title:'RABBIT CARE TIPS',head:'Rabbit Care Tips Content',tips:[
+  ['Safe rabbit food','Give unlimited fresh hay, a small amount of pellets, leafy greens, and clean water daily.'],
+  ['Forbidden foods','Avoid chocolate, onions, garlic, avocado, iceberg lettuce, and sugary treats.'],
+  ['Hay and chew toys','Rabbit teeth never stop growing, so give hay and safe things to chew.'],
+  ['Grooming','Brush fur weekly (more when shedding) and trim nails every few weeks. Do not bathe in water.'],
+  ['Exercise','Let your rabbit run and hop for a few hours each day in a safe space.'],
+  ['Safe home','Bunny-proof cables and plants, and keep the home away from heat and direct sun.'],
+  ['Litter training','Put a litter box with hay in the corner your rabbit likes. Many rabbits learn to use it.'],
+  ['Careful handling','Never lift a rabbit by its ears. Support its chest and back legs.'],
+  ['Companionship','Rabbits are social. Spend time with yours daily, or keep a bonded pair.'],
+  ['Vet checkups','See a rabbit-savvy vet yearly, and go quickly if your rabbit stops eating or pooping.']]},
+ contact:{cls:'contact',title:'CONTACT US'},
+ favorites:{cls:'',title:'MY FAVORITES'},
+ food:{cls:'',title:'FOOD CHECKER'},
+ emergency:{cls:'',title:'EMERGENCY'},
+ quiz:{cls:'',title:'PET QUIZ'},
+ login:{cls:'',title:'LOG IN'},
+ reminders:{cls:'',title:'FEEDING REMINDERS'},
+ pets:{cls:'',title:'MY PETS'}
+};
+var view=document.getElementById('view'),bar=document.getElementById('bar'),toast=document.getElementById('toast'),timer;
+
+function render(){
+  var key=location.hash.replace('#','');
+  if(key==='logout'){setSession(null);location.hash='home';return}
+  if(!pages[key])key='home';
+  if(!getSession()&&key!=='login'){location.hash='login';return}
+  var p=pages[key];
+  document.body.className=p.cls;
+  window.scrollTo(0,0);
+  if(key==='home'){
+    bar.innerHTML='<h2 style="font-size:18px;letter-spacing:.08em">'+p.title+'</h2>';
+    view.innerHTML=acct()+'<h1>Pet Care Tips Hub</h1>'+petsRow()+'<div class="cards">'+
+      card('🐶','Dog Care Tips','dog','See dog tips')+
+      card('🐱','Cat Care Tips','cat','See cat tips')+
+      card('🐦','Bird Care Tips','bird','See bird tips')+
+      card('🐰','Rabbit Care Tips','rabbit','See rabbit tips')+
+      card('💌','Contact Us','contact','Contact us')+
+      '</div>'+daily()+'<div class="home-actions"><a class="btn ghost" href="#food">🍎 Food Checker</a><a class="btn ghost" href="#emergency">🚨 Emergency</a><a class="btn ghost" href="#quiz">🧠 Pet Quiz</a><a class="btn ghost" href="#pets">🐾 My Pets</a><a class="btn ghost" href="#reminders">⏰ Reminders</a><a class="btn ghost" href="#favorites">♥ My Favorites</a></div><p class="welcome">Welcome to Pet Care Tips Hub</p>';
+  } else if(key==='login'){
+    bar.innerHTML='<h2>'+p.title+'</h2>';
+    if(getSession()){
+      view.innerHTML='<p class="note">You are logged in as <b>'+esc(getSession())+'</b>.</p><div class="home-actions"><a class="btn" href="#reminders">⏰ Reminders</a><a class="btn ghost" href="#logout">Log out</a></div><div class="home-actions"><a class="btn ghost" href="#home">Back to Home</a></div>';
+    } else {
+      view.innerHTML='<h1 style="font-size:clamp(26px,6vw,36px);margin-bottom:6px">🐾 Pet Care Tips Hub</h1><h3 class="sub" style="text-align:center">Log in or create an account</h3><form id="lf"><label>Username<input id="lu" autocomplete="username" maxlength="20" required></label><label>PIN (4 to 8 digits)<span class="pw"><input id="lp" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" required><button type="button" id="eye" class="eye" aria-label="Show PIN" aria-pressed="false">👁️</button></span></label><p class="fb" id="lmsg" role="status"></p><div class="home-actions"><button class="btn" type="submit">Log in</button><button class="btn ghost" type="button" id="signup">Create account</button></div></form><p class="note">Your account is saved only in this browser. Use it for personal reminders, not for sensitive information.</p>';
+      loginWire();
+    }
+  } else if(key==='reminders'){
+    var u=getSession();
+    if(!u){pendingNext='reminders';location.hash='login';return}
+    bar.innerHTML='<h2>'+p.title+'</h2>';
+    view.innerHTML='<div class="acct">Hi, <b>'+esc(u)+'</b> 👋 <a href="#logout">Log out</a></div><h3 class="sub">Add a reminder</h3><form id="rf"><label>Pet name<input id="rp" maxlength="20" placeholder="e.g. Bruno" required></label><label>What<select id="rt"><option>🍖 Feed</option><option>💧 Change water</option><option>🏃 Walk</option><option>💊 Medicine</option><option>🧹 Clean litter or cage</option></select></label><label>Time<input id="rtm" type="time" required></label><div class="row"><button class="btn" type="submit">Add reminder</button></div></form><h3 class="sub" style="margin-top:22px">Your reminders</h3><ul class="rems" id="rems"></ul><div class="home-actions"><a class="btn" href="#home">Back to Home</a></div>';
+    remWire(u);
+  } else if(key==='pets'){
+    var u=getSession();
+    bar.innerHTML='<h2>'+p.title+'</h2>';
+    view.innerHTML='<div class="acct">Hi, <b>'+esc(u)+'</b> 👋 <a href="#logout">Log out</a></div><h3 class="sub">Add a pet</h3><form id="pf"><label>Pet name<input id="pn" maxlength="20" required></label><label>Type<select id="pt"><option value="dog">🐶 Dog</option><option value="cat">🐱 Cat</option><option value="bird">🐦 Bird</option><option value="rabbit">🐰 Rabbit</option></select></label><label>Age (optional)<input id="pa" maxlength="20" placeholder="e.g. 2 years"></label><label>Photo (optional)<input id="pph" type="file" accept="image/*"></label><div class="row"><button class="btn" type="submit">Save pet</button></div></form><h3 class="sub" style="margin-top:22px">Your pets</h3><ul class="rems" id="pl"></ul><div class="home-actions"><a class="btn" href="#home">Back to Home</a></div>';
+    petsWire(u);
+  } else if(key==='food'){
+    bar.innerHTML='<h2>'+p.title+'</h2>';
+    view.innerHTML='<h3 class="sub">Can my pet eat this?</h3><div class="pets" id="pets">'+PETS.map(function(k,i){return '<button type="button" class="chip'+(i===0?' on':'')+'" data-k="'+k+'" aria-pressed="'+(i===0)+'">'+PET_ICON[k]+' '+k.charAt(0).toUpperCase()+k.slice(1)+'</button>'}).join('')+'</div><div class="tools"><input id="fq" type="search" placeholder="Type a food, e.g. grapes" aria-label="Search food"></div><ul class="foods" id="foods"></ul><p class="note">General guide only. If your pet ate something dangerous, call a vet right away.</p><a class="btn" href="#home" style="margin-top:14px">Back to Home</a>';
+    foodWire();
+  } else if(key==='emergency'){
+    bar.innerHTML='<h2>'+p.title+'</h2>';
+    view.innerHTML='<div class="alert"><h4>🚨 Go to a vet right away if your pet:</h4><ul><li>Has trouble breathing or collapses</li><li>Has a seizure</li><li>Is bleeding heavily, or was hit or fell</li><li>Ate chocolate, xylitol, grapes, onions, medicine, or poison</li><li>Has a swollen belly or keeps retching</li><li>Is panting heavily, drooling, and weak (heatstroke)</li><li>Cannot pee, or is a rabbit that stopped eating or pooping</li><li>Is a bird that is fluffed up, sitting on the cage floor, or breathing with its tail bobbing</li></ul></div>'+
+      '<div class="sec"><h4>What to do</h4><ol><li>Stay calm and keep your pet warm and quiet.</li><li>Call your nearest vet or emergency animal clinic.</li><li>Tell them the pet type, weight, what happened, how much, and when.</li><li>Bring the packaging or a photo of what was eaten.</li><li>Do not give human medicine or make your pet vomit unless a vet tells you to.</li></ol></div>'+
+      '<div class="sec"><h4>Heatstroke first aid</h4><ul><li>Move to shade or a cool room.</li><li>Wet the body with cool (not ice cold) water.</li><li>Offer small sips of water and go to the vet.</li></ul></div>'+
+      '<p class="note">This is basic guidance only and does not replace a vet.</p><a class="btn" href="#home" style="margin-top:14px">Back to Home</a>';
+  } else if(key==='quiz'){
+    bar.innerHTML='<h2>'+p.title+'</h2>';
+    view.innerHTML='<p class="note">New 10 questions every day!</p><div id="qz"></div><a class="btn" href="#home" style="margin-top:18px">Back to Home</a>';
+    quizWire();
+  } else if(key==='favorites'){
+    bar.innerHTML='<h2>'+p.title+'</h2>';
+    var fv=load('fav'),items=[];
+    PETS.forEach(function(k){pages[k].tips.forEach(function(t,i){if(fv[k+'-'+i])items.push([k,i,t])})});
+    view.innerHTML='<h3 class="sub">Your saved tips</h3>'+(items.length?'<ol class="tips">'+items.map(function(x){return '<li data-k="'+x[0]+'" data-i="'+x[1]+'"><div class="n">'+PET_ICON[x[0]]+'</div><div><b>'+x[2][0]+'</b><span>'+x[2][1]+'</span></div><button class="fav" aria-label="Remove favorite">♥</button></li>'}).join('')+'</ol>':'<p class="empty">No favorites yet. Tap ♡ on any tip to save it.</p>')+'<a class="btn" href="#home">Back to Home</a>';
+    Array.prototype.forEach.call(view.querySelectorAll('.fav'),function(b){b.addEventListener('click',function(){var li=b.parentNode,f2=load('fav');delete f2[li.getAttribute('data-k')+'-'+li.getAttribute('data-i')];save('fav',f2);render()})});
+  } else if(key==='contact'){
+    bar.innerHTML='<h2>'+p.title+'</h2>';
+    view.innerHTML='<h3 class="sub" style="text-align:center">Contact Us Form</h3>'+
+     '<form id="f"><label>Name<input id="n" name="name" autocomplete="name" required></label>'+
+     '<label>Email<input id="e" name="email" type="email" autocomplete="email" required></label>'+
+     '<label>Message<textarea id="m" name="message" required></textarea></label>'+
+     '<div class="row"><button class="btn" type="submit">Send Message</button></div></form>'+
+     '<p class="note">After sending, you will return to the home page automatically.</p>'+
+     '<a class="btn ghost" href="#home">Back to Home</a>';
+    document.getElementById('f').addEventListener('submit',function(ev){
+      ev.preventDefault();
+      showToast('Message sent. Returning to the home page…');
+      setTimeout(function(){location.hash='home'},1600);
+    });
+  } else {
+    bar.innerHTML='<h2>'+p.title+'</h2>';
+    var saved=load(key),favs=load('fav');view.innerHTML='<div class="hero" aria-hidden="true">'+HERO[key]+'</div><h3 class="sub">'+p.head+'</h3><div class="tools"><input id="q" type="search" placeholder="Search tips…" aria-label="Search tips"><span class="prog" id="prog"></span></div><ol class="tips" id="list">'+p.tips.map(function(t,i){
+      return '<li data-i="'+i+'" class="'+(saved[i]?'done':'')+'"><button class="n" aria-pressed="'+(!!saved[i])+'" aria-label="Mark as read">'+(saved[i]?'✓':(i+1))+'</button><div><b>'+(EMO[key][i]||'')+' '+t[0]+'</b><span>'+t[1]+'</span></div><button class="fav" aria-label="Favorite" aria-pressed="'+(!!favs[key+'-'+i])+'">'+(favs[key+'-'+i]?'♥':'♡')+'</button></li>'}).join('')+
+      '</ol><p class="empty hidden" id="empty">No tips found.</p><a class="btn" href="#home">Back to Home</a>';wire(key,p);
+  }
+}
+function load(k){try{return JSON.parse(localStorage.getItem('tips-'+k)||'{}')}catch(e){return {}}}
+function save(k,v){try{localStorage.setItem('tips-'+k,JSON.stringify(v))}catch(e){}}
+function wire(key,p){
+  var list=document.getElementById('list'),q=document.getElementById('q'),prog=document.getElementById('prog'),empty=document.getElementById('empty'),st=load(key);
+  function upd(){var c=0;for(var i=0;i<p.tips.length;i++){if(st[i])c++}prog.textContent=c+' of '+p.tips.length+' read'}
+  list.addEventListener('click',function(e){
+    var f=e.target.closest('.fav');
+    if(f){var k=key+'-'+f.parentNode.getAttribute('data-i'),fv=load('fav');fv[k]=!fv[k];if(!fv[k])delete fv[k];save('fav',fv);f.textContent=fv[k]?'♥':'♡';f.setAttribute('aria-pressed',!!fv[k]);return}
+    var b=e.target.closest('.n');if(!b)return;
+    var li=b.parentNode,i=li.getAttribute('data-i');
+    st[i]=!st[i];li.classList.toggle('done',!!st[i]);
+    b.textContent=st[i]?'✓':(+i+1);b.setAttribute('aria-pressed',!!st[i]);
+    save(key,st);upd();
+  });
+  q.addEventListener('input',function(){
+    var v=q.value.toLowerCase(),n=0;
+    Array.prototype.forEach.call(list.children,function(li){
+      var m=li.textContent.toLowerCase().indexOf(v)>-1;li.classList.toggle('hidden',!m);if(m)n++;
+    });
+    empty.classList.toggle('hidden',n>0);
+  });
+  upd();
+}
+function card(svg,title,href,label){
+  return '<div class="card"><div class="ico" aria-hidden="true">'+svg+'</div><h3>'+title+'</h3><a class="btn" href="#'+href+'">'+label+'</a></div>';
+}
+function showToast(t){
+  toast.textContent=t;toast.classList.remove('hidden');
+  clearTimeout(timer);timer=setTimeout(function(){toast.classList.add('hidden')},1800);
+}
+var ST={s:['✅','Safe','ok'],c:['⚠️','Caution','warn'],a:['❌','Avoid','bad']};
+var FOODS=[
+ ['Chocolate','chocolate cocoa tsokolate','a','a','a','a','Toxic to pets. Call a vet right away if eaten.'],
+ ['Grapes and raisins','grapes raisins ubas','a','a','s','c','Can cause kidney failure in dogs, and cats should avoid them too. Fine for birds in small amounts.'],
+ ['Onion and garlic','onion garlic sibuyas bawang ahos','a','a','a','a','Damages red blood cells. Avoid raw, cooked, or powdered.'],
+ ['Avocado','avocado','c','c','a','a','Toxic to birds and rabbits. The pit is a choking risk for dogs and cats.'],
+ ['Apple','apple mansanas','s','s','s','s','Remove seeds and core. Small pieces only.'],
+ ['Banana','banana saging','s','s','s','c','Small amounts only. High in sugar, so just a treat.'],
+ ['Carrot','carrot karot','s','s','s','c','Small pieces. Rabbits should only get it as an occasional treat.'],
+ ['Cucumber','cucumber pipino','s','s','s','s','A hydrating snack, sliced.'],
+ ['Watermelon','watermelon pakwan','s','s','s','c','Remove seeds and rind. Rabbits should have only a little.'],
+ ['Strawberry','strawberry strawberi','s','s','s','c','Small amounts only because of the sugar.'],
+ ['Tomato','tomato kamatis','c','c','s','c','Ripe fruit only. Leaves and stems are toxic.'],
+ ['Lettuce','lettuce','s','s','s','c','Romaine is fine. Rabbits should avoid iceberg lettuce.'],
+ ['Potato','potato patatas','c','c','c','a','Only plain and cooked. Raw potato and green parts are toxic.'],
+ ['Rice','rice kanin kan-on','s','s','s','c','Plain and cooked only. Not a main food for rabbits.'],
+ ['Cooked chicken','chicken manok meat','s','s','c','a','Plain, no bones, no seasoning. Rabbits are plant eaters and should not eat meat.'],
+ ['Cooked fish','fish isda tuna','s','s','c','a','Plain and boneless. Treat only.'],
+ ['Eggs','egg itlog','s','s','s','a','Fully cooked only. Not for rabbits.'],
+ ['Milk','milk gatas dairy','c','c','c','a','Many pets cannot digest lactose. Fresh water is better.'],
+ ['Cheese','cheese keso dairy','c','c','c','a','Tiny bits at most. It can upset the stomach.'],
+ ['Peanut butter','peanut butter','c','c','c','a','Unsalted only and never with xylitol. Not for rabbits.'],
+ ['Bread','bread tinapay','c','c','c','a','Plain bread in tiny amounts only. Raw dough is dangerous.'],
+ ['Xylitol (sugar-free gum or candy)','xylitol sugar-free gum candy','a','a','a','a','Very dangerous, especially for dogs. Go to a vet right away.'],
+ ['Candy and sweets','candy sweets sugar kendi','a','a','a','a','Too much sugar, and it may hide chocolate or xylitol.'],
+ ['Coffee and tea','coffee tea caffeine kape','a','a','a','a','Caffeine is toxic to pets.'],
+ ['Alcohol','alcohol beer wine','a','a','a','a','Even a little can be very harmful.'],
+ ['Cooked bones','bones buto','a','a','a','a','Cooked bones splinter and can hurt the throat or stomach.']
+];
+var QUIZ_ALL=[
+ ['Which food is dangerous for dogs?',['Carrot','Chocolate','Apple slice (no seeds)'],1,'Chocolate is toxic to dogs and cats.'],
+ ['How many litter boxes should a home with 2 cats have?',['1','2','3'],2,'The rule is one per cat plus one extra.'],
+ ['What should rabbits eat the most of?',['Pellets','Fresh hay','Carrots'],1,'Hay keeps teeth worn down and the gut moving.'],
+ ['How much sleep do birds need each night?',['4 to 6 hours','10 to 12 hours','None'],1,'Birds need dark, quiet sleep for 10 to 12 hours.'],
+ ['Which food is toxic to birds?',['Avocado','Apple','Cucumber'],0,'Avocado is toxic to birds and rabbits.'],
+ ['At minimum, how often should a dog see the vet?',['Every 5 years','Once a year','Only when sick'],1,'A yearly checkup helps catch problems early.'],
+ ['What should you never do to a rabbit?',['Brush its fur','Lift it by the ears','Give it hay'],1,'Support its chest and back legs instead.'],
+ ['What can be deadly for pet birds?',['Fresh water','Fumes from nonstick cookware','Chew toys'],1,'Keep birds away from smoke, sprays, and nonstick fumes.'],
+ ['Which of these is toxic to cats?',['Lilies','Catnip','Cat grass'],0,'Lilies are very dangerous for cats.'],
+ ['How often should you scoop a cat litter box?',['Daily','Monthly','Never'],0,'Scooping daily keeps it clean so your cat keeps using it.'],
+ ['Can dogs eat grapes?',['Yes, always','No, they can cause kidney failure','Only red ones'],1,'Grapes and raisins are dangerous for dogs.'],
+ ['What should you use to brush a dog’s teeth?',['Human toothpaste','Dog toothpaste','Salt'],1,'Use toothpaste made for dogs.'],
+ ['Which bird food is unsafe?',['Chocolate','Pellets','Fresh vegetables'],0,'Chocolate is toxic to birds.'],
+ ['What do rabbit teeth do?',['Stop growing at 1 year','Never stop growing','Fall out every year'],1,'Rabbit teeth grow all the time, so they need hay to chew.'],
+ ['What is the best drink for pets?',['Milk','Fresh clean water','Soda'],1,'Give fresh, clean water every day.'],
+ ['What should a dog collar have?',['An ID tag','A heavy chain','Nothing at all'],0,'An ID tag helps your dog get home if it gets lost.'],
+ ['Where should you never leave a pet?',['In a hot parked car','Near a window with a view','In a cozy bed'],0,'Cars heat up fast and can cause heatstroke.'],
+ ['How should you carry a rabbit?',['By the ears','Supporting its chest and back legs','By the tail'],1,'Never lift a rabbit by its ears.'],
+ ['Why do cats need a scratching post?',['To sharpen claws and save your furniture','To sleep on','To eat from'],0,'Scratching keeps claws healthy.'],
+ ['What is a sign of heatstroke in dogs?',['Heavy panting and drooling','Wagging tail','Sleeping a lot'],0,'Move the dog to a cool place and go to the vet.'],
+ ['How often should you change a bird’s water?',['Every day','Once a month','Never'],0,'Fresh water every day keeps birds healthy.'],
+ ['Which food should rabbits avoid?',['Iceberg lettuce','Timothy hay','Romaine lettuce'],0,'Iceberg lettuce is not good for rabbits.'],
+ ['How can you socialize a puppy?',['Let it meet new people and pets safely','Keep it indoors forever','Shout at it'],0,'Safe, positive meetings help puppies grow confident.'],
+ ['What helps keep a cat at a healthy weight?',['Measuring its meals','Unlimited snacks','Skipping vet visits'],0,'Measured meals prevent overfeeding.'],
+ ['What should you do if your pet ate something dangerous?',['Call a vet right away','Wait a week','Give human medicine'],0,'Call a vet quickly and bring the packaging.'],
+ ['Which is safe for dogs in small amounts?',['Plain cooked chicken','Onion','Chocolate'],0,'Plain cooked chicken with no bones or seasoning is fine.'],
+ ['How should you trim a dog’s nails?',['Carefully, a little at a time','All the way down to the skin','Never trim them'],0,'Cutting too short can hurt and cause bleeding.'],
+ ['What is good for a bird’s mind?',['Safe toys and things to chew','A dark closet','A loud TV all day'],0,'Toys keep birds busy and happy.'],
+ ['Is milk good for cats?',['Many cats cannot digest it well','Yes, it is their best food','Only at night'],0,'Many cats are lactose intolerant.'],
+ ['Why do rabbits need time out of their cage?',['To run, hop, and exercise','To nap','To eat dog food'],0,'A few hours of exercise a day keeps them healthy.'],
+ ['Which sign means a rabbit needs a vet fast?',['It stops eating or pooping','It naps','It grooms itself'],0,'This can be a serious emergency in rabbits.'],
+ ['How often should you brush a cat’s fur?',['Regularly, more for long fur','Only when it smells','Never'],0,'Brushing cuts down on hairballs.'],
+ ['What does a vaccine do?',['Helps protect against diseases','Makes pets grow','Replaces food'],0,'Keep vaccines up to date.'],
+ ['Which is true about cooked bones?',['They can splinter','They are the safest treat','They clean teeth perfectly'],0,'Cooked bones can hurt the throat or stomach.'],
+ ['What should you do before giving a new food?',['Check that it is safe for your pet','Give a big portion','Mix it with milk'],0,'Use the Food Checker to find out.'],
+ ['Which is a sign of a healthy bird?',['Bright eyes and active play','Fluffed up on the cage floor','Not eating'],0,'A fluffed-up bird on the floor needs a vet.'],
+ ['Which can harm a bird in the house?',['Cigarette smoke','Fresh air','Perches'],0,'Keep birds away from smoke.'],
+ ['What is a good bed for a dog?',['A clean, quiet, comfy bed','A wet floor','A cold balcony'],0,'Dogs need a comfortable place to rest.'],
+ ['What do cats need besides food and water?',['Play, rest, and vet checkups','Only sleep','Nothing else'],0,'Play and checkups keep cats healthy.'],
+ ['Which treat is better for rabbits?',['A small piece of apple without seeds','Chocolate','Candy'],0,'Fruit is only an occasional treat.'],
+ ['Why is xylitol dangerous?',['It is very toxic to dogs','It makes pets thirsty','It tastes too sweet'],0,'Xylitol is found in sugar-free gum and candy.'],
+ ['Which pet should never eat meat?',['Rabbit','Dog','Cat'],0,'Rabbits are plant eaters.'],
+ ['Where should a litter box go?',['In a quiet, easy-to-reach spot','Next to the food bowl','In a closed closet'],0,'Cats like quiet places away from their food.'],
+ ['How often should a dog go for walks?',['Daily','Once a year','Only on weekends'],0,'Daily walks keep dogs fit and happy.'],
+ ['Which is a good chew for dogs?',['A safe chew toy','Cooked bones','Chocolate bars'],0,'Choose a toy made for dogs.'],
+ ['What should a rabbit chew on?',['Hay and safe chew toys','Plastic bags','Soap'],0,'Chewing wears down their teeth.'],
+ ['What is a good bird perch setup?',['Perches of different sizes','One thin plastic bar','No perches'],0,'Different sizes keep feet healthy.'],
+ ['Why see a vet every year?',['To catch health problems early','To get free treats','To skip walks'],0,'Early checkups save pets from bigger problems.'],
+ ['How can you keep a cat’s home safe?',['Keep lilies and small objects out of reach','Leave string lying around','Leave lilies on the table'],0,'String and toxic plants are dangerous to cats.'],
+ ['What helps a rabbit’s digestion?',['Lots of hay','Lots of bread','Only carrots'],0,'Hay keeps the gut moving.']
+];
+var QUIZ=[];
+function pickQuiz(){
+  var d=new Date(),day=Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5),n=QUIZ_ALL.length,start=(day*10)%n,out=[];
+  for(var k=0;k<10;k++){
+    var q=QUIZ_ALL[(start+k)%n],opts=q[1].map(function(o,j){return {o:o,c:j===q[2]}});
+    for(var a=opts.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=opts[a];opts[a]=opts[b];opts[b]=t}
+    out.push([q[0],opts.map(function(x){return x.o}),opts.findIndex(function(x){return x.c}),q[3]]);
+  }
+  return out;
+}
+function foodWire(){
+  var cur='dog',idx={dog:2,cat:3,bird:4,rabbit:5},list=document.getElementById('foods'),q=document.getElementById('fq'),pets=document.getElementById('pets');
+  function draw(){
+    var v=q.value.toLowerCase().trim();
+    var rows=FOODS.filter(function(f){return !v||(f[0]+' '+f[1]).toLowerCase().indexOf(v)>-1});
+    list.innerHTML=rows.length?rows.map(function(f){var s=ST[f[idx[cur]]];return '<li class="'+s[2]+'"><span class="st">'+s[0]+'</span><div><b>'+f[0]+' <em>'+s[1]+'</em></b><span>'+f[6]+'</span></div></li>'}).join(''):'<li>Not in our list. When unsure, ask a vet.</li>';
+  }
+  pets.addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    cur=b.getAttribute('data-k');
+    Array.prototype.forEach.call(pets.children,function(c){var on=c===b;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
+    draw();
+  });
+  q.addEventListener('input',draw);draw();
+}
+function quizWire(){
+  QUIZ=pickQuiz();
+  var i=0,score=0,box=document.getElementById('qz');
+  function show(){
+    if(i>=QUIZ.length){
+      var best=0;try{best=+localStorage.getItem('quiz-best')||0}catch(e){}
+      if(score>best){best=score;try{localStorage.setItem('quiz-best',best)}catch(e){}}
+      box.innerHTML='<div class="score">'+score+' / '+QUIZ.length+'</div><p class="note">'+(score>=7?'Great job, pet expert! 🎉':score>=4?'Good try! Read the tips and try again.':'Keep learning! Check the tips and try again.')+'</p><p class="note">Best score: '+best+' / '+QUIZ.length+'</p><div class="row"><button class="btn" id="again" type="button">Play again</button></div>';
+      document.getElementById('again').onclick=function(){i=0;score=0;show()};
+      return;
+    }
+    var q=QUIZ[i];
+    box.innerHTML='<p class="prog">Question '+(i+1)+' of '+QUIZ.length+'</p><h3 class="sub">'+q[0]+'</h3><div class="opts">'+q[1].map(function(o,j){return '<button class="opt" type="button" data-j="'+j+'">'+o+'</button>'}).join('')+'</div><p class="fb" id="fb" role="status"></p><div class="row"><button class="btn hidden" id="next" type="button">Next</button></div>';
+    var opts=box.querySelectorAll('.opt'),fb=document.getElementById('fb'),nx=document.getElementById('next');
+    Array.prototype.forEach.call(opts,function(b){
+      b.onclick=function(){
+        var j=+b.getAttribute('data-j');if(j===q[2])score++;
+        Array.prototype.forEach.call(opts,function(o,k){o.disabled=true;if(k===q[2])o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+        fb.textContent=(j===q[2]?'✅ Correct! ':'❌ Not quite. ')+q[3];
+        nx.textContent=i===QUIZ.length-1?'See score':'Next';nx.classList.remove('hidden');
+      };
+    });
+    nx.onclick=function(){i++;show()};
+  }
+  show();
+}
+function getL(k,u){try{return JSON.parse(localStorage.getItem(k+'-'+u)||'[]')}catch(e){return []}}
+function saveL(k,u,a){try{localStorage.setItem(k+'-'+u,JSON.stringify(a))}catch(e){}}
+function uid(){return Date.now()+'-'+Math.floor(Math.random()*1000)}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function delBtn(label,fn){var b=mk('button','fav','🗑️');b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b}
+function readPhoto(file,cb){
+  if(!file){cb('');return}
+  var r=new FileReader();
+  r.onerror=function(){cb('')};
+  r.onload=function(){
+    var img=new Image();
+    img.onerror=function(){cb('')};
+    img.onload=function(){
+      try{
+        var s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=160;
+        c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);
+        cb(c.toDataURL('image/jpeg',0.8));
+      }catch(e){cb('')}
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+function petsRow(){
+  var u=getSession();if(!u)return '';
+  var l=getL('pets',u);if(!l.length)return '';
+  return '<div class="home-actions" style="margin:0 0 18px">'+l.map(function(p){return '<a class="btn ghost" href="#'+esc(p.type)+'">'+(p.photo?'<img class="ava sm" src="'+esc(p.photo)+'" alt="">':(PET_ICON[p.type]||'🐾'))+' '+esc(p.name)+'</a>'}).join('')+'</div>';
+}
+function petsWire(u){
+  var f=document.getElementById('pf'),ul=document.getElementById('pl');
+  function draw(){
+    var list=getL('pets',u);ul.textContent='';
+    if(!list.length){ul.appendChild(mk('li',null,'No pets yet. Add your first pet above.'));return}
+    list.forEach(function(p){
+      var li=mk('li'),d=mk('div'),a=mk('a','btn ghost','Tips');
+      var pb=mk('button','phbtn');pb.type='button';pb.setAttribute('aria-label','Change photo of '+p.name);
+      if(p.photo){var im=mk('img','ava');im.src=p.photo;im.alt='';pb.appendChild(im)}else{pb.textContent=PET_ICON[p.type]||'🐾'}
+      var fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.hidden=true;
+      pb.onclick=function(){fi.click()};
+      fi.onchange=function(){readPhoto(fi.files[0],function(url){if(!url)return;var all=getL('pets',u);all.forEach(function(x){if(x.id===p.id)x.photo=url});saveL('pets',u,all);draw()})};
+      d.appendChild(mk('b',null,p.name));
+      d.appendChild(mk('span',null,(p.age?p.age+' · ':'')+p.type.charAt(0).toUpperCase()+p.type.slice(1)));
+      a.href='#'+p.type;
+      li.appendChild(pb);li.appendChild(fi);li.appendChild(d);li.appendChild(a);
+      li.appendChild(delBtn('Delete pet',function(){saveL('pets',u,getL('pets',u).filter(function(x){return x.id!==p.id}));draw()}));
+      ul.appendChild(li);
+    });
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nm=document.getElementById('pn').value.trim(),tp=document.getElementById('pt').value,ag=document.getElementById('pa').value.trim(),file=document.getElementById('pph').files[0];
+    readPhoto(file,function(url){
+      var all=getL('pets',u);
+      all.push({id:uid(),name:nm,type:tp,age:ag,photo:url});
+      saveL('pets',u,all);f.reset();draw();
+    });
+  });
+  draw();
+}
+var pendingNext=null;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function getSession(){try{return localStorage.getItem('session')}catch(e){return null}}
+function setSession(u){try{if(u)localStorage.setItem('session',u);else localStorage.removeItem('session')}catch(e){}}
+function accounts(){try{return JSON.parse(localStorage.getItem('accounts')||'{}')}catch(e){return {}}}
+function hashPin(u,pin){
+  var s='pch|'+u+'|'+pin;
+  if(window.crypto&&crypto.subtle&&window.TextEncoder){
+    return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')});
+  }
+  var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;
+  return Promise.resolve('d'+h);
+}
+function acct(){
+  var u=getSession();
+  return '<div class="acct">'+(u?'Hi, <b>'+esc(u)+'</b> 👋 <a href="#logout">Log out</a>':'<a href="#login">Log in</a>')+'</div>';
+}
+function loginWire(){
+  var f=document.getElementById('lf'),msg=document.getElementById('lmsg');
+  var eye=document.getElementById('eye'),pin=document.getElementById('lp');
+  eye.addEventListener('click',function(){
+    var show=pin.type==='password';
+    pin.type=show?'text':'password';
+    eye.textContent=show?'🙈':'👁️';
+    eye.setAttribute('aria-pressed',String(show));
+    eye.setAttribute('aria-label',show?'Hide PIN':'Show PIN');
+  });
+  function vals(){return {u:document.getElementById('lu').value.trim().toLowerCase(),p:document.getElementById('lp').value}}
+  function done(u){setSession(u);var n=pendingNext||'home';pendingNext=null;location.hash=n}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var v=vals(),acc=accounts();
+    if(!acc[v.u]){msg.textContent='No account with that username. Tap Create account.';return}
+    hashPin(v.u,v.p).then(function(h){if(h===acc[v.u])done(v.u);else msg.textContent='Wrong PIN. Try again.'});
+  });
+  document.getElementById('signup').addEventListener('click',function(){
+    var v=vals(),acc=accounts();
+    if(!/^[a-z0-9_]{2,20}$/.test(v.u)){msg.textContent='Username: 2 to 20 letters, numbers, or underscore.';return}
+    if(!/^[0-9]{4,8}$/.test(v.p)){msg.textContent='PIN must be 4 to 8 digits.';return}
+    if(acc[v.u]){msg.textContent='That username is taken. Log in instead.';return}
+    hashPin(v.u,v.p).then(function(h){
+      acc[v.u]=h;
+      try{localStorage.setItem('accounts',JSON.stringify(acc))}catch(e){msg.textContent='Cannot save an account in this browser.';return}
+      done(v.u);
+    });
+  });
+}
+function getRems(u){try{return JSON.parse(localStorage.getItem('rem-'+u)||'[]')}catch(e){return []}}
+function saveRems(u,a){try{localStorage.setItem('rem-'+u,JSON.stringify(a))}catch(e){}}
+function fmt(t){var p=t.split(':'),h=+p[0],ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+p[1]+' '+ap}
+function drawRems(u,ul){
+  var list=getRems(u).sort(function(a,b){return a.time<b.time?-1:1});
+  ul.textContent='';
+  if(!list.length){var e=document.createElement('li');e.textContent='No reminders yet. Add one above.';ul.appendChild(e);return}
+  list.forEach(function(r){
+    var li=document.createElement('li');if(!r.on)li.className='off';
+    var t=document.createElement('span');t.className='rt';t.textContent=fmt(r.time);
+    var d=document.createElement('div'),b=document.createElement('b');b.textContent=r.type+' '+r.pet;d.appendChild(b);
+    var tg=document.createElement('button');tg.type='button';tg.className='chip'+(r.on?' on':'');tg.textContent=r.on?'On':'Off';tg.setAttribute('aria-pressed',String(!!r.on));
+    tg.onclick=function(){var all=getRems(u);all.forEach(function(x){if(x.id===r.id)x.on=!x.on});saveRems(u,all);drawRems(u,ul)};
+    var del=document.createElement('button');del.type='button';del.className='fav';del.setAttribute('aria-label','Delete reminder');del.textContent='🗑️';
+    del.onclick=function(){saveRems(u,getRems(u).filter(function(x){return x.id!==r.id}));drawRems(u,ul)};
+    li.appendChild(t);li.appendChild(d);li.appendChild(tg);li.appendChild(del);ul.appendChild(li);
+  });
+}
+function remWire(u){
+  var f=document.getElementById('rf'),ul=document.getElementById('rems');
+  drawRems(u,ul);
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var all=getRems(u);
+    all.push({id:Date.now()+'-'+Math.floor(Math.random()*1000),pet:document.getElementById('rp').value.trim(),type:document.getElementById('rt').value,time:document.getElementById('rtm').value,on:true,last:''});
+    saveRems(u,all);f.reset();drawRems(u,ul);
+  });
+}
+function ring(r){
+  toast.textContent='⏰ '+r.type+' '+r.pet+' (tap to close)';toast.classList.remove('hidden');clearTimeout(timer);
+  try{if(window.Notification&&Notification.permission==='granted')new Notification('Pet Care Tips Hub',{body:r.type+' '+r.pet})}catch(e){}
+  try{if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(e){}
+}
+setInterval(function(){
+  var u=getSession();if(!u)return;
+  var n=new Date(),hm=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2),stamp=n.toDateString()+' '+hm;
+  var all=getRems(u),changed=false;
+  all.forEach(function(r){if(r.on&&r.time===hm&&r.last!==stamp){r.last=stamp;changed=true;ring(r)}});
+  if(changed)saveRems(u,all);
+},15000);
+toast.addEventListener('click',function(){toast.classList.add('hidden')});
+var PETS=['dog','cat','bird','rabbit'];
+var PET_ICON={dog:'🐶',cat:'🐱',bird:'🐦',rabbit:'🐰'};
+var HERO={dog:'🐶 🦴 🐕',cat:'🐱 🐟 🐈',bird:'🐦 🌽 🦜',rabbit:'🐰 🥕 🐇'};
+var EMO={
+ bird:['🌾','🚫','🧽','🏠','🕊️','🧩','😴','💨','🩺','💬'],
+ rabbit:['🥕','🚫','🦷','✂️','🏃','🏠','🚽','🤲','💞','🩺'],
+ dog:['🍖','🚫','🛁','🏃','💉','🎓','🦦','🏷️','🩺','🛏️'],
+ cat:['🐟','🚫','🧼','🧸','🐾','🚽','🏠','💉','📦','⚖️']
+};
+function daily(){
+  var all=[];PETS.forEach(function(k){pages[k].tips.forEach(function(t){all.push([k,t])})});
+  var d=new Date(),n=Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5),x=all[n%all.length];
+  return '<div class="daily"><b>'+PET_ICON[x[0]]+' Tip of the Day: '+x[1][0]+'</b><span>'+x[1][1]+'</span></div>';
+}
+var themeBtn=document.getElementById('theme');
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);themeBtn.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t)}catch(e){}}
+var t0=null;try{t0=localStorage.getItem('theme')}catch(e){}
+if(!t0)t0=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+setTheme(t0);
+themeBtn.addEventListener('click',function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')});
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
